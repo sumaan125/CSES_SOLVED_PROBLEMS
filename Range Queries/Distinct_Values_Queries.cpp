@@ -4,10 +4,14 @@ const int N = 2e5;
 struct node
 {
     int f, lc, rc;
-    node(int f = 0, int lc = -1, int rc = -1) : f(f), lc(lc), rc(rc) {};
+    node(int f = 0, int lc = 0, int rc = 0) : f(f), lc(lc), rc(rc) {};
 };
-node treeNode[40 * N + 10];
-int ptr = 0;
+/* Maximum pool node: 
+[2*N+Q*A*(logN+1)] with build, where A is numper of position in each update
+[1+Q*A*(logN+1)] without build, where A is number of position in each update
+*/
+node treeNode[37 * N + 10]; 
+int ptr = 1;
 int root[N + 1];
 int merge(int lc, int rc)
 {
@@ -33,7 +37,7 @@ int update(int prev, int l, int r, int pos1, int pos2)
         return prev;
     if (l == r)
     {
-        treeNode[ptr] = {(l == pos1 ? 0 : 1), -1, -1};
+        treeNode[ptr] = {(l == pos1 ? 0 : 1), 0, 0};
         return ptr++;
     }
     int mid = (l + r) >> 1;
@@ -44,7 +48,7 @@ int update(int prev, int l, int r, int pos1, int pos2)
 
 int query(int curr, int l, int r, int ql, int qr)
 {
-    if (qr < l || ql > r)
+    if (curr == 0 || qr < l || ql > r)
         return 0;
     if (ql <= l && r <= qr)
         return treeNode[curr].f;
@@ -61,7 +65,7 @@ int main()
     vector<int> A(n);
     for (auto &x : A)
         cin >> x;
-    root[0] = build(0, n - 1);
+    root[0] = 0;
     unordered_map<int, int> last;
     last.reserve(n);
     for (int i = 1; i <= n; i++)
