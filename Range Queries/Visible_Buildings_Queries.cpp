@@ -28,12 +28,12 @@ void build(int LOG, int n, vector<vector<int>> &BL, vector<int> &nxt)
     }
 }
 
-int query(int LOG, int ql, int qr, vector<vector<int>> &BL)
+int query(int LOG, int n, int ql, int qr, vector<vector<int>> &BL)
 {
     int ans = 1, u = ql;
     for (int i = LOG - 1; i >= 0; i--)
     {
-        if (BL[i][u] <= qr)
+        if (u < n && BL[i][u] <= qr)
         {
             u = BL[i][u];
             ans += (1 << i);
@@ -58,7 +58,7 @@ int main()
     while (q--)
     {
         cin >> a >> b;
-        cout << query(LOG, a - 1, b - 1, BL) << '\n';
+        cout << query(LOG, n, a - 1, b - 1, BL) << '\n';
     }
     return 0;
 }
